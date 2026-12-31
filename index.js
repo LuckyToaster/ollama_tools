@@ -6,11 +6,11 @@ async function sendMail(args) {
     const transporter = nodemailer.createTransport({ // Some documentation to look at: https://nodemailer.com/message/
         service: "gmail",
         auth: { 
-            user: "senenm74@gmail.com", 
+            user: process.env.GOOGLE_SENDER_EMAIL, 
             pass: process.env.GOOGLE_APP_PASSWORD 
         }
     })
-    const mailObj = { from: '"llm" <senenm74@gmail.com>', subject: '', to: args.recipient, text: args.emailContent }
+    const mailObj = { from: `"llm" ${process.env.GOOGLE_SENDER_EMAIL}`, subject: '', to: args.recipient, text: args.emailContent }
     return await transporter.sendMail(mailObj) 
 }
 
