@@ -85,7 +85,7 @@ const availableFuncs = {
 
 
 ;(async () => {
-    let messages = [{ role: 'user', content: 'Whats the weather like in Paris, and please send an email to senen.marques@live.u-tad.com saying "hi"'}]
+    let messages = [{ role: 'user', content: 'Whats the weather like in Paris, and please send an email to <email_address> saying "hi"'}]
     console.log('Prompt:', messages[0].content)
 
     const response = await ollama.chat({
